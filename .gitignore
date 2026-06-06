@@ -1,0 +1,36 @@
+# Data
+data/raw/
+data/processed/
+*.zip
+
+# Models (large binaries - track via Git LFS or release artifacts)
+models/*.h5
+models/*.keras
+!models/.gitkeep
+
+# Logs / caches
+logs/
+*.log
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Env
+.venv/
+venv/
+env/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test config
+configs/_test.yaml
+
+# Kaggle credentials
+kaggle.json
+.kaggle/

@@ -1,0 +1,75 @@
+# ============================================================
+# Brain Tumor Detection - Central Configuration
+# ============================================================
+# All scripts read from this file so experiments stay reproducible.
+
+project:
+  name: "brain-tumor-detection"
+  seed: 42
+
+paths:
+  raw_data: "data/raw"            # Kaggle download lands here
+  processed_data: "data/processed" # Stratified train/val/test splits
+  models: "models"
+  reports: "reports"
+  gradcam: "reports/gradcam_examples"
+  logs: "logs"
+
+data:
+  # Class names MUST match folder names produced by the loader.
+  classes:
+    - glioma
+    - meningioma
+    - pituitary
+    - notumor
+  image_size: 224
+  channels: 3
+  # Stratified split ratios (must sum to 1.0)
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+
+preprocessing:
+  rescale: 0.00392156862745098   # 1/255
+  augmentation:
+    rotation_range: 20
+    width_shift_range: 0.10
+    height_shift_range: 0.10
+    zoom_range: 0.15
+    horizontal_flip: true
+    brightness_range: [0.85, 1.15]
+    fill_mode: "nearest"
+
+training:
+  batch_size: 32
+  epochs_head: 25        # Phase 1 (frozen backbone)
+  epochs_finetune: 20    # Phase 2 (unfrozen top layers)
+  learning_rate_head: 0.001
+  learning_rate_finetune: 0.00001
+  dropout_rate: 0.4
+  optimizer: "adam"
+  label_smoothing: 0.05
+  early_stopping_patience: 8
+  reduce_lr_patience: 4
+  reduce_lr_factor: 0.5
+  min_lr: 0.0000001
+  class_weight: true     # auto-handle class imbalance
+
+models:
+  cnn:
+    name: "custom_cnn"
+    checkpoint: "models/cnn_model.h5"
+  resnet:
+    name: "resnet50"
+    checkpoint: "models/resnet_model.h5"
+    unfreeze_from: 143   # ResNet50 has 175 layers; unfreeze conv5 block
+  efficientnet:
+    name: "efficientnetb0"
+    checkpoint: "models/efficientnet_model.h5"
+    unfreeze_from: 200   # EfficientNetB0 has ~237 layers
+
+evaluation:
+  targets:
+    accuracy: 0.95
+    f1: 0.94
+    roc_auc: 0.97

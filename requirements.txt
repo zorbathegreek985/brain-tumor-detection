@@ -1,0 +1,33 @@
+# ============================================================
+# Brain Tumor Detection - Python dependencies
+# ============================================================
+# Core deep learning
+tensorflow==2.21.0          # use tensorflow-cpu for CPU-only environments
+
+# Data / ML
+numpy>=1.26
+scikit-learn>=1.4
+pandas>=2.1
+
+# Image processing
+Pillow>=10.2
+opencv-python-headless>=4.9
+
+# Visualization
+matplotlib>=3.8
+seaborn>=0.13
+
+# Config & utils
+PyYAML>=6.0
+tqdm>=4.66
+
+# Dataset download (Kaggle)
+kaggle>=1.6
+kagglehub>=0.2
+
+# Web app
+streamlit>=1.32
+
+# Notebooks (optional)
+jupyter>=1.0
+notebook>=7.0

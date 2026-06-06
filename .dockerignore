@@ -1,0 +1,16 @@
+# Keep images lean: exclude data, caches, and large artifacts
+data/raw/
+data/processed/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+notebooks/
+logs/
+.venv/
+venv/
+*.h5
+reports/gradcam_examples/*.png
+.pytest_cache/
+.ipynb_checkpoints/
+configs/_test.yaml
